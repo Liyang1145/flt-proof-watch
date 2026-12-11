@@ -34,3 +34,23 @@ and 16 coordinate pairs over GF(4), including singular equations as
 algebraic test cases. It checks both the identity and inverse substitution.
 
 Run: `python verify_artin_schreier.py` (requires SymPy).
+
+## Lean verification
+
+The patch applies to ImperialCollegeLondon/FLT commit
+`9b206551518fab091d7c5170fece4e0f414646cc`.
+It adds the coefficient-level specialization and the extension-level result,
+and replaces the corresponding TODO with a reference to the new theorem.
+
+After applying the patch in the upstream checkout with its pinned toolchain,
+build the exact module and run the bundled axiom check from the checkout root:
+
+```sh
+lake build +FLT.KnownIn1980s.EllipticCurves.QuadraticTwists.QuadraticTwists
+lake env lean CheckArtinAxioms.lean
+```
+
+The module built successfully locally with Lean 4.36.0-rc1. The two axiom
+sets were respectively `[propext, Quot.sound]` and
+`[propext, Classical.choice, Quot.sound]`; neither contains `sorryAx`.
+The full FLT repository test suite was not run.

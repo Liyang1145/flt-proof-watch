@@ -1,0 +1,74 @@
+diff --git a/FLT/KnownIn1980s/EllipticCurves/QuadraticTwists/QuadraticTwists.lean b/FLT/KnownIn1980s/EllipticCurves/QuadraticTwists/QuadraticTwists.lean
+index 545cb51..177c534 100644
+--- a/FLT/KnownIn1980s/EllipticCurves/QuadraticTwists/QuadraticTwists.lean
++++ b/FLT/KnownIn1980s/EllipticCurves/QuadraticTwists/QuadraticTwists.lean
+@@ -87,6 +87,8 @@ classification of forms of `E`. The reduction-theoretic statements are in
+ * `WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist` : for `j(E) ∉ {0, 1728}`,
+   a curve over `K` becoming isomorphic to `E` over `L` is isomorphic over `K` to `E` or to its
+   quadratic twist.
++* `WeierstrassCurve.quadraticTwist_of_artinSchreier` : in characteristic 2, the explicit
++  Artin–Schreier model changes only `a₂` and `a₆`.
+ 
+ ## Design notes
+ 
+@@ -110,9 +112,6 @@ classification of forms of `E`. The reduction-theoretic statements are in
+ 
+ ## TODO
+ 
+-* Explicit Artin–Schreier formulas for the twist in characteristic 2 (twisting
+-  `y² + a₁xy + a₃y = x³ + ⋯` by `L = K(℘⁻¹(d))` modifies `a₂` by `d·a₁²`, etc.), analogous to
+-  `quadraticTwist_of_two_ne_zero` below.
+ * Galois descent for points, `E(K) ≃ E(L)^{Gal(L/K)}`, and the resulting statement that
+   `E(K) × Eᴸ(K) → E(L)` has kernel and cokernel killed by 2; over a number field this gives
+   `rank E(L) = rank E(K) + rank Eᴸ(K)`.
+@@ -438,6 +437,50 @@ theorem quadraticTwist_of_two_ne_zero (h2 : (2 : K) ≠ 0) (ha₁ : E.a₁ = 0)
+     simp only [quadraticTwistOf, ha₁, ha₃, Units.val_inv_eq_inv_val, Units.val_mk0] <;>
+     field
+ 
++/-- The characteristic-two specialization of the uniform twist formula, for the
++Artin–Schreier polynomial `X² + X + d`. -/
++theorem quadraticTwistOf_artinSchreier (h2 : (2 : K) = 0) (d : K) :
++    E.quadraticTwistOf 1 (-d) =
++      { a₁ := E.a₁, a₂ := E.a₂ + d * E.a₁ ^ 2, a₃ := E.a₃,
++        a₄ := E.a₄, a₆ := E.a₆ + d * E.a₃ ^ 2 } := by
++  have h4 : (4 : K) = 0 := by
++    calc
++      (4 : K) = 2 + 2 := by norm_num
++      _ = 0 := by rw [h2, add_zero]
++  have hneg (x : K) : -x = x := by
++    calc
++      -x = -x + (x + x) := by rw [← two_mul, h2, zero_mul, add_zero]
++      _ = x := by ring
++  ext <;> simp [quadraticTwistOf, h2, h4, sub_eq_add_neg, hneg]
++
++/-- If `α` generates a separable quadratic extension and satisfies its Artin–Schreier
++equation, the twist admits the characteristic-two model over the base field. -/
++theorem quadraticTwist_of_artinSchreier (h2 : (2 : K) = 0) {α : L} {d : K}
++    (hαK : α ∉ Set.range (algebraMap K L))
++    (hα : α ^ 2 + α = algebraMap K L d) :
++    ∃ C : VariableChange K, C • E.quadraticTwist L =
++      { a₁ := E.a₁, a₂ := E.a₂ + d * E.a₁ ^ 2, a₃ := E.a₃,
++        a₄ := E.a₄, a₆ := E.a₆ + d * E.a₃ ^ 2 } := by
++  obtain ⟨σ, hσ⟩ := exists_algEquiv_ne_one K L
++  have hσα : (σ α) ^ 2 + σ α = algebraMap K L d := by
++    simpa only [map_add, map_pow, σ.commutes] using congrArg σ hα
++  have hprod : (σ α - α) * (σ α + α + 1) = 0 := by
++    linear_combination hσα - hα
++  have hsum : σ α + α + 1 = 0 :=
++    (mul_eq_zero.mp hprod).resolve_left (sub_ne_zero.mpr (algEquiv_apply_ne K L hσ hαK))
++  have h2L : (2 : L) = 0 := by
++    simpa only [map_ofNat, map_zero] using congrArg (algebraMap K L) h2
++  have htr : Algebra.trace K L α = 1 := by
++    apply FaithfulSMul.algebraMap_injective K L
++    rw [algebraMap_trace_eq_add K L hσ, map_one]
++    linear_combination hsum - h2L
++  have hnm : Algebra.norm K α = -d := by
++    apply FaithfulSMul.algebraMap_injective K L
++    rw [algebraMap_norm_eq_mul K L hσ, map_neg]
++    linear_combination α * hsum - hα
++  obtain ⟨C, hC⟩ := E.exists_smul_quadraticTwist_eq_quadraticTwistBy L hαK
++  exact ⟨C, by rw [hC, quadraticTwistBy, htr, hnm, E.quadraticTwistOf_artinSchreier h2]⟩
++
+ /-- A choice of change of variables over `L` carrying `E` to its quadratic twist `Eᴸ`. Using the
+ explicit isomorphism of `exists_smul_baseChange_and_map_eq` (rather than an arbitrary one) ensures
+ its Galois cocycle is exactly `[-1]` (`quadraticTwistVarChange_map`), unconditionally in `j`. -/

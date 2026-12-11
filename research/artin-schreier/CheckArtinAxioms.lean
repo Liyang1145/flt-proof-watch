@@ -1,0 +1,4 @@
+import FLT.KnownIn1980s.EllipticCurves.QuadraticTwists.QuadraticTwists
+
+#print axioms WeierstrassCurve.quadraticTwistOf_artinSchreier
+#print axioms WeierstrassCurve.quadraticTwist_of_artinSchreier
