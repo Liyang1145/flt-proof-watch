@@ -15,8 +15,8 @@ python3 audit.py --repo flt-upstream
 ```
 
 The included GitHub Actions workflow tests the scanner and uploads its JSON
-report on manual runs, pushes, or daily at 02:37 UTC once enabled on GitHub.
-No GitHub-hosted run has been performed for this copy.
+report on manual runs, pushes, or every half hour at minutes 07 and 37 UTC.
+GitHub may delay a scheduled run. Reports are retained for 14 days.
 
 ## Limits
 
