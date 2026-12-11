@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/ImperialCollegeLondon/FLT",
+  "commit": "9b206551518fab091d7c5170fece4e0f414646cc",
+  "file": "FLT/Proof.lean",
+  "method": "source-only literal placeholders; not a Lean proof or an axiom audit",
+  "findings": [
+    {
+      "line": 99,
+      "near_declaration": "B4_proof",
+      "source": "https://github.com/ImperialCollegeLondon/FLT/blob/9b206551518fab091d7c5170fece4e0f414646cc/FLT/Proof.lean#L99"
+    }
+  ]
+}

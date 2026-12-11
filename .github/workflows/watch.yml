@@ -1,0 +1,32 @@
+name: Audit FLT proof spine
+on:
+  workflow_dispatch:
+  push:
+  schedule:
+    - cron: '37 2 * * *'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test scanner
+        run: python3 -m unittest discover -s tests -v
+      - name: Read public upstream source
+        run: |
+          git -c credential.helper= clone --depth 1 https://github.com/ImperialCollegeLondon/FLT.git "$RUNNER_TEMP/flt-upstream"
+          python3 audit.py --repo "$RUNNER_TEMP/flt-upstream" > report.json
+          {
+            echo '### FLT source audit'
+            echo '\x60\x60\x60json'
+            cat report.json
+            echo '\x60\x60\x60'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flt-audit-report
+          path: report.json
