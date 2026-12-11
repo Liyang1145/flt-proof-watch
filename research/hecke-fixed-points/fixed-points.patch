@@ -1,0 +1,32 @@
+diff --git a/FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean b/FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean
+index 52c93c2..02ecf31 100644
+--- a/FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean
++++ b/FLT/AutomorphicForm/QuaternionAlgebra/HeckeOperators/Abstract.lean
+@@ -281,4 +281,27 @@ theorem comm {g₁ g₂ : G} (h₁ : (QuotientGroup.mk '' (U * {g₁}) : Set (G
+   congr; ext g₂; congr; ext hg₂; congr; ext g₁; congr; ext hg₁;
+   rw [smul_smul, smul_smul, hcomm _ hg₁ _ hg₂]
+ 
++/-- When `g • a` is fixed by `U`, the Hecke operator acts by multiplying `g • a` by
++the number of left `V`-cosets in `UgV`. -/
++lemma heckeOperator_apply_of_smul_fixed (a : fixedPoints V A)
++    (hU : ∀ u : U, (u : G) • (g • (a : A)) = g • (a : A)) :
++    (heckeOperator (R := R) g U V h a : A) = h.toFinset.card • (g • (a : A)) := by
++  rw [heckeOperator_apply', ← Finset.sum_const]
++  refine Finset.sum_congr rfl ?_
++  intro q hq
++  have hq' : q ∈ (QuotientGroup.mk '' (U * {g}) : Set (G ⧸ V)) :=
++    h.mem_toFinset.mp hq
++  rcases hq' with ⟨_, ⟨u, hu, z, hz, rfl⟩, rfl⟩
++  simp only [Set.mem_singleton_iff] at hz
++  subst z
++  obtain ⟨v, hv⟩ := QuotientGroup.mk_out_eq_mul V (u * g)
++  simp only [hv, mul_smul, (show (v : G) • (a : A) = a from a.2 v), hU ⟨u, hu⟩]
++
++/-- If the input is also fixed by `U` and `g`, the Hecke operator acts by the coset count. -/
++lemma heckeOperator_apply_of_smul_eq (a : fixedPoints V A)
++    (hU : ∀ u : U, (u : G) • (a : A) = a) (hg : g • (a : A) = a) :
++    (heckeOperator (R := R) g U V h a : A) = h.toFinset.card • (a : A) := by
++  rw [heckeOperator_apply_of_smul_fixed, hg]
++  simpa only [hg] using hU
++
+ end AbstractHeckeOperator

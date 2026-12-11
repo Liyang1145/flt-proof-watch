@@ -1,0 +1,4 @@
+import FLT.AutomorphicForm.QuaternionAlgebra.HeckeOperators.Abstract
+
+#print axioms AbstractHeckeOperator.heckeOperator_apply_of_smul_eq
+#print axioms AbstractHeckeOperator.heckeOperator_apply_of_smul_fixed
