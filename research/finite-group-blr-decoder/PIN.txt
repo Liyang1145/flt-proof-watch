@@ -1,0 +1,4 @@
+Lean: 4.37.0-rc2 (97c12b4b3a30da846df0acb6ea9bedffa21428ea)
+Mathlib: 0c200c9b54fe785fbaeea52be8f47c60245788bc
+This is a Mathlib-only formalization. The prepared CSLib Frontier checkout is
+used solely as a holder of already built Lean dependencies.
