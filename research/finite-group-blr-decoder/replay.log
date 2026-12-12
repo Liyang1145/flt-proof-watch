@@ -1,0 +1,45 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+
+=== BLRBase ===
+
+=== Pairing ===
+
+=== Majority ===
+
+=== Glue ===
+
+=== Distance ===
+
+=== Decoder ===
+
+=== Sharper ===
+
+=== Boundary ===
+
+=== Audit ===
+'BLR.vote_disagreement_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLRDecoder.majority_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.additive_of_badVotes_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.additive_distance_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decoder_vote_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decoder_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decodedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decodedHom_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decodedHom_distance_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decodedHom_distance_lt_one_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.decodedHom_distance_le_eleven_twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.existsUnique_decodedHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.boundary_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.boundary_decoder_not_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BLR.boundary_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+F2^0    maps=    2  below=  1  corrected=  0  equality= 0  nonadditive_at_equality= 0
+F2^1    maps=    4  below=  2  corrected=  0  equality= 0  nonadditive_at_equality= 0
+F2^2    maps=   16  below=  4  corrected=  0  equality= 0  nonadditive_at_equality= 0
+F2^3    maps=  256  below=  8  corrected=  0  equality= 0  nonadditive_at_equality= 0
+F2^4    maps=65536  below=272  corrected=256  equality= 0  nonadditive_at_equality= 0
+Z/3     maps=    8  below=  1  corrected=  0  equality= 1  nonadditive_at_equality= 1
+S3      maps=   64  below=  2  corrected=  0  equality= 6  nonadditive_at_equality= 6
+D(8)    maps=  256  below=  4  corrected=  0  equality= 0  nonadditive_at_equality= 0
+D(12)   maps= 4096  below= 48  corrected= 44  equality=12  nonadditive_at_equality=12
+Totals (maps, below, corrected, equality, nonadditive_at_equality): (70238, 342, 300, 19, 19)
