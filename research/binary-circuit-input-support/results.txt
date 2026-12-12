@@ -1,0 +1,49 @@
+R=0 g=0 syntax=1 max=0 sharp=0 expr=0
+R=1 g=0 syntax=2 max=1 sharp=1 expr=0
+R=2 g=0 syntax=3 max=1 sharp=2 expr=0
+R=3 g=0 syntax=4 max=1 sharp=3 expr=0
+R=4 g=0 syntax=5 max=1 sharp=4 expr=0
+R=5 g=0 syntax=6 max=1 sharp=5 expr=0
+R=6 g=0 syntax=7 max=1 sharp=6 expr=0
+R=7 g=0 syntax=8 max=1 sharp=7 expr=0
+R=0 g=1 syntax=8 max=0 sharp=0 expr=1
+R=1 g=1 syntax=27 max=1 sharp=0 expr=4
+R=2 g=1 syntax=64 max=2 sharp=0 expr=9
+R=3 g=1 syntax=125 max=3 sharp=6 expr=16
+R=4 g=1 syntax=216 max=3 sharp=24 expr=25
+R=5 g=1 syntax=343 max=3 sharp=60 expr=36
+R=6 g=1 syntax=512 max=3 sharp=120 expr=49
+R=7 g=1 syntax=729 max=3 sharp=210 expr=64
+R=0 g=2 syntax=243 max=0 sharp=0 expr=5
+R=1 g=2 syntax=1024 max=1 sharp=0 expr=28
+R=2 g=2 syntax=3125 max=2 sharp=0 expr=81
+R=3 g=2 syntax=7776 max=3 sharp=0 expr=176
+R=4 g=2 syntax=16807 max=4 sharp=0 expr=325
+R=5 g=2 syntax=32768 max=5 sharp=120 expr=540
+R=6 g=2 syntax=59049 max=5 sharp=720 expr=833
+R=7 g=2 syntax=100000 max=5 sharp=2520 expr=1216
+R=0 g=3 syntax=16384 max=0 sharp=0 expr=29
+R=1 g=3 syntax=78125 max=1 sharp=0 expr=244
+R=2 g=3 syntax=279936 max=2 sharp=0 expr=945
+R=3 g=3 syntax=823543 max=3 sharp=0 expr=2576
+R=4 g=3 syntax=2097152 max=4 sharp=0 expr=5725
+R=5 g=3 syntax=4782969 max=5 sharp=0 expr=11124
+R=6 g=3 syntax=10000000 max=6 sharp=0 expr=19649
+R=7 g=3 syntax=19487171 max=7 sharp=5040 expr=32320
+ptr=37788132
+equal_to_bound=8848
+tight_capped=762269
+duplicate=35236596
+no_inputs=133088
+out_of_range=19585688
+self_or_future=27945996
+shadow=35558516
+nodes=76020
+truth_vectors=285840960
+circuits=153923942052
+assignments=13639565131361
+verified_pairs=184627503516199
+direct_circuits=3118602
+direct_inputs=19732881
+direct_pairs=48232743
+PASS
